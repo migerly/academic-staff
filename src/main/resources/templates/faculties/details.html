@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі факультету</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Деталі факультету</h1>
+
+<p><strong>ID:</strong> <span th:text="${faculty.facultyId}"></span></p>
+<p><strong>Назва:</strong> <span th:text="${faculty.facultyName}"></span></p>
+
+<p>
+    <a th:href="@{/faculties/{id}/edit(id=${faculty.facultyId})}">Редагувати</a> |
+    <a th:href="@{/faculties}">Назад до списку</a>
+</p>
+</div>
+</body>
+</html>

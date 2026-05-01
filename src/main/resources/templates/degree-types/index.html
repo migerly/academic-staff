@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<head>
+    <meta charset="UTF-8">
+    <title>Типи наукових ступенів</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Типи наукових ступенів</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Головна</a>
+    <a th:href="@{/scientists}">Науковці</a>
+    <a th:href="@{/faculties}">Факультети</a>
+    <a th:href="@{/departments}">Кафедри</a>
+</div>
+
+<p>
+    <a class="btn btn-primary add-btn"
+       th:href="@{/degree-types/create}">
+        Додати тип ступеня
+    </a>
+</p>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Назва ступеня</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="degreeType : ${degreeTypes}">
+        <td th:text="${degreeType.degreeTypeId}"></td>
+        <td th:text="${degreeType.degreeName}"></td>
+        <td>
+            <a th:href="@{/degree-types/{id}(id=${degreeType.degreeTypeId})}">Details</a> |
+            <a th:href="@{/degree-types/{id}/edit(id=${degreeType.degreeTypeId})}">Edit</a> |
+            <form th:action="@{/degree-types/{id}/delete(id=${degreeType.degreeTypeId})}"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+</body>
+</html>

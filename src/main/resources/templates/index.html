@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<head>
+    <meta charset="UTF-8">
+    <title>ІС наукових кадрів</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Інформаційна система обліку наукових кадрів</h1>
+
+    <div class="card-grid">
+        <a class="card-link" th:href="@{/scientists}">Науковці</a>
+        <a class="card-link" th:href="@{/faculties}">Факультети</a>
+        <a class="card-link" th:href="@{/departments}">Кафедри</a>
+        <a class="card-link" th:href="@{/scientific-fields}">Наукові напрями</a>
+        <a class="card-link" th:href="@{/degree-types}">Типи ступенів</a>
+        <a class="card-link" th:href="@{/title-types}">Типи звань</a>
+    </div>
+
+    <h2>Статистика</h2>
+
+    <div class="form-group">
+        <label for="chartType">Оберіть тип статистики:</label>
+        <select id="chartType">
+            <option value="departments">За кафедрами</option>
+            <option value="faculties">За факультетами</option>
+            <option value="titles">За званням</option>
+            <option value="degrees">За ступенем</option>
+        </select>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="scientistsChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script th:inline="javascript">
+        const chartData = {
+            departments: {
+                labels: /*[[${labels}]]*/ [],
+                data: /*[[${data}]]*/ [],
+                label: 'Кількість науковців за кафедрами'
+            },
+            faculties: {
+                labels: /*[[${facultyLabels}]]*/ [],
+                data: /*[[${facultyData}]]*/ [],
+                label: 'Кількість науковців за факультетами'
+            },
+            degrees: {
+                labels: /*[[${degreeLabels}]]*/ [],
+                data: /*[[${degreeData}]]*/ [],
+                label: 'Кількість за ступенями'
+            },
+            titles: {
+                labels: /*[[${titleLabels}]]*/ [],
+                data: /*[[${titleData}]]*/ [],
+                label: 'Кількість за званнями'
+            }
+        };
+
+        const ctx = document.getElementById('scientistsChart');
+
+        let chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: chartData.departments.labels,
+                datasets: [{
+                    label: chartData.departments.label,
+                    data: chartData.departments.data
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('chartType').addEventListener('change', function () {
+            const selected = chartData[this.value];
+
+            chart.data.labels = selected.labels;
+            chart.data.datasets[0].label = selected.label;
+            chart.data.datasets[0].data = selected.data;
+            chart.update();
+        });
+    </script>
+
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="nav-button">Вийти</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагувати ступінь</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Редагувати науковий ступінь</h1>
+
+    <form th:action="@{/scientists/{scientistId}/degrees/{degreeId}/edit(
+            scientistId=${scientistId},
+            degreeId=${scientistDegree.scientistDegreeId})}"
+          th:object="${scientistDegree}"
+          method="post">
+
+        <input type="hidden" th:field="*{scientistDegreeId}">
+
+        <div class="form-group">
+            <label>Тип ступеня:</label>
+            <select th:field="*{degreeType}">
+                <option th:each="degreeType : ${degreeTypes}"
+                        th:value="${degreeType.degreeTypeId}"
+                        th:text="${degreeType.degreeName + ' (рівень ' + degreeType.level + ')'}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Науковий напрям:</label>
+            <select th:field="*{scientificField}">
+                <option th:each="field : ${fields}"
+                        th:value="${field.fieldId}"
+                        th:text="${field.fieldName}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Дата присвоєння:</label>
+            <input type="date" th:field="*{startDate}">
+        </div>
+
+        <div class="form-group">
+            <label>Номер документа:</label>
+            <input type="text" th:field="*{documentNo}">
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a class="btn btn-secondary" th:href="@{/scientists/{id}(id=${scientistId})}">Назад</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>

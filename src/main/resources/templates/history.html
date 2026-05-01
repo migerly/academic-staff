@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Стан науковців на дату</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container container-wide">
+
+    <h1>Стан науковців на обрану дату</h1>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Головна</a>
+        <a th:href="@{/scientists}">Науковці</a>
+        <a th:href="@{/faculties}">Факультети</a>
+        <a th:href="@{/departments}">Кафедри</a>
+    </div>
+
+    <form th:action="@{/history}" method="get">
+        <div class="form-group">
+            <label for="selectedDate">Оберіть дату:</label>
+            <input type="date" id="selectedDate" name="selectedDate" th:value="${selectedDate}">
+        </div>
+
+        <div class="error-text" th:if="${dateError}" th:text="${dateError}"></div>
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-primary">Показати</button>
+        </div>
+    </form>
+
+    <div class="table-wrapper" th:if="${rows != null}">
+        <table>
+            <thead>
+            <tr>
+                <th>Науковець</th>
+                <th>Ступені на дату</th>
+                <th>Актуальне звання на дату</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="row : ${rows}">
+                <td th:text="${row.name}"></td>
+                <td th:text="${row.degrees}"></td>
+                <td th:text="${row.title}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

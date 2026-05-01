@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Науковці</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container container-wide">
+<h1>Науковці</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Головна</a>
+    <a th:href="@{/scientists}">Науковці</a>
+    <a th:href="@{/faculties}">Факультети</a>
+    <a th:href="@{/departments}">Кафедри</a>
+</div>
+
+<p>
+    <a class="btn btn-primary add-btn"
+       th:href="@{/scientists/create}">
+        Додати науковця
+    </a>
+</p>
+
+<div class="table-wrapper">
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Прізвище</th>
+        <th>Ім’я</th>
+        <th>По батькові</th>
+        <th>Дата народження</th>
+        <th>Email</th>
+        <th>Телефон</th>
+        <th>Кафедра</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="scientist : ${scientists}">
+        <td th:text="${scientist.scientistId}"></td>
+        <td th:text="${scientist.lastName}"></td>
+        <td th:text="${scientist.firstName}"></td>
+        <td th:text="${scientist.middleName}"></td>
+        <td th:text="${scientist.birthDate}"></td>
+        <td th:text="${scientist.email}"></td>
+        <td th:text="${scientist.phone}"></td>
+        <td th:text="${scientist.department != null ? scientist.department.departmentName : '—'}"></td>
+        <td>
+            <a th:href="@{/scientists/{id}(id=${scientist.scientistId})}">Details</a>
+            |
+            <a th:href="@{/scientists/{id}/edit(id=${scientist.scientistId})}">Edit</a>
+            |
+            <form th:action="@{/scientists/{id}/delete(id=${scientist.scientistId})}"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+    <div class="excel-actions">
+
+        <a class="btn btn-secondary" th:href="@{/scientists/export}">
+            Експорт в Excel
+        </a>
+    </div>
+
+    <div class="excel-actions">
+        <form th:action="@{/scientists/import}" method="post" enctype="multipart/form-data" class="import-form">
+
+        <div class="file-input-group">
+            <label>Файл для імпорту:</label>
+            <input type="file" name="file">
+        </div>
+            <button type="submit" class="btn btn-primary">Імпорт Excel</button>
+
+        </form>
+
+        <div class="error-text" th:if="${param.importError}">
+            Помилка імпорту: перевірте, що файл не порожній і всі обов’язкові поля заповнені коректно.
+        </div>
+    </div>
+
+    <a class="card-link" th:href="@{/history}">Стан науковців на дату</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<head>
+    <meta charset="UTF-8">
+    <title>Типи вчених звань</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Типи вчених звань</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Головна</a>
+    <a th:href="@{/scientists}">Науковці</a>
+    <a th:href="@{/faculties}">Факультети</a>
+    <a th:href="@{/departments}">Кафедри</a>
+</div>
+
+<p>
+    <a class="btn btn-primary add-btn"
+       th:href="@{/title-types/create}">
+        Додати тип звання
+    </a>
+</p>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Назва звання</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="titleType : ${titleTypes}">
+        <td th:text="${titleType.titleTypeId}"></td>
+        <td th:text="${titleType.titleName}"></td>
+        <td>
+            <a th:href="@{/title-types/{id}(id=${titleType.titleTypeId})}">Details</a> |
+            <a th:href="@{/title-types/{id}/edit(id=${titleType.titleTypeId})}">Edit</a> |
+            <form th:action="@{/title-types/{id}/delete(id=${titleType.titleTypeId})}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+</body>
+</html>

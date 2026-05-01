@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<head>
+    <meta charset="UTF-8">
+    <title>Наукові напрями</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Наукові напрями</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Головна</a>
+    <a th:href="@{/scientists}">Науковці</a>
+    <a th:href="@{/faculties}">Факультети</a>
+    <a th:href="@{/departments}">Кафедри</a>
+</div>
+
+<p>
+    <a class="btn btn-primary add-btn" th:href="@{/scientific-fields/create}">
+        Додати науковий напрям
+    </a>
+</p>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Назва напряму</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="field : ${scientificFields}">
+        <td th:text="${field.fieldId}"></td>
+        <td th:text="${field.fieldName}"></td>
+        <td>
+            <a th:href="@{/scientific-fields/{id}(id=${field.fieldId})}">Details</a>
+            |
+            <a th:href="@{/scientific-fields/{id}/edit(id=${field.fieldId})}">Edit</a>
+            |
+            <form th:action="@{/scientific-fields/{id}/delete(id=${field.fieldId})}"
+                  method="post"
+                  style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+</body>
+</html>

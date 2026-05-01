@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Картка науковця</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Картка науковця</h1>
+
+<div class="info-block">
+    <p><strong>ID:</strong> <span th:text="${scientist.scientistId}"></span></p>
+    <p><strong>Прізвище:</strong> <span th:text="${scientist.lastName}"></span></p>
+    <p><strong>Ім’я:</strong> <span th:text="${scientist.firstName}"></span></p>
+    <p><strong>По батькові:</strong> <span th:text="${scientist.middleName}"></span></p>
+    <p><strong>Дата народження:</strong> <span th:text="${scientist.birthDate}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${scientist.email}"></span></p>
+    <p><strong>Телефон:</strong> <span th:text="${scientist.phone}"></span></p>
+</div>
+
+    <div sec:authorize="hasRole('ADMIN')">
+
+        <h2>Додати науковий ступінь</h2>
+
+        <form th:action="@{/scientists/{id}/degrees/add(id=${scientist.scientistId})}"
+              th:object="${newScientistDegree}"
+              method="post">
+
+    <div class="form-group">
+        <label for="degreeType">Тип ступеня:</label>
+        <select id="degreeType" th:field="*{degreeType}">
+            <option value="">-- Оберіть ступінь --</option>
+            <option th:each="degreeType : ${degreeTypes}"
+                    th:value="${degreeType.degreeTypeId}"
+                    th:text="${degreeType.degreeName + ' (рівень ' + degreeType.level + ')'}">
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="scientificField">Науковий напрям:</label>
+        <select id="scientificField" th:field="*{scientificField}">
+            <option value="">-- Оберіть напрям --</option>
+            <option th:each="field : ${fields}"
+                    th:value="${field.fieldId}"
+                    th:text="${field.fieldName}">
+            </option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="startDate">Дата присвоєння:</label>
+        <input type="date" id="startDate" th:field="*{startDate}">
+    </div>
+            <div th:if="${degreeDateError}" class="error">
+                Дата не може бути в майбутньому
+            </div>
+
+    <div class="form-group">
+        <label for="documentNo">Номер документа:</label>
+        <input type="text" id="documentNo" th:field="*{documentNo}">
+    </div>
+
+    <div class="button-row">
+        <button type="submit" class="btn btn-primary">Додати ступінь</button>
+    </div>
+
+</form>
+</div>
+
+    <h2>Наукові ступені</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Ступінь</th>
+                <th>Рівень</th>
+                <th>Напрям</th>
+                <th>Дата</th>
+                <th>Документ</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="degree : ${scientist.scientistDegrees}">
+                <td th:text="${degree.degreeType.degreeName}"></td>
+                <td th:text="${degree.degreeType.level}"></td>
+                <td th:text="${degree.scientificField.fieldName}"></td>
+                <td th:text="${degree.startDate}"></td>
+                <td th:text="${degree.documentNo}"></td>
+
+                <td>
+                    <a class="btn btn-secondary"
+                       sec:authorize="hasRole('ADMIN')"
+                       th:href="@{/scientists/{scientistId}/degrees/{degreeId}/edit(
+       scientistId=${scientist.scientistId},
+       degreeId=${degree.scientistDegreeId})}">
+                        Редагувати
+                    </a>
+
+                    <form sec:authorize="hasRole('ADMIN')"
+                          th:action="@{/scientists/{scientistId}/degrees/{degreeId}/delete(
+          scientistId=${scientist.scientistId},
+          degreeId=${degree.scientistDegreeId})}"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div sec:authorize="hasRole('ADMIN')">
+
+        <h2>Додати наукове звання</h2>
+
+        <form th:action="@{/scientists/{id}/titles/add(id=${scientist.scientistId})}"
+              th:object="${newScientistTitle}"
+              method="post">
+
+        <div class="form-group">
+            <label for="titleType">Тип звання:</label>
+            <select id="titleType" th:field="*{titleType}">
+                <option value="">-- Оберіть звання --</option>
+                <option th:each="titleType : ${titleTypes}"
+                        th:value="${titleType.titleTypeId}"
+                        th:text="${titleType.titleName}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="titleDate">Дата присвоєння:</label>
+            <input type="date" id="titleDate" th:field="*{startDate}">
+        </div>
+            <div th:if="${titleDateError}" class="error">
+                Дата не може бути в майбутньому
+            </div>
+
+        <div class="form-group">
+            <label for="titleDoc">Номер документа:</label>
+            <input type="text" id="titleDoc" th:field="*{documentNo}">
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-primary">Додати звання</button>
+        </div>
+
+    </form>
+    </div>
+
+    <h2>Наукові звання</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Звання</th>
+                <th>Дата</th>
+                <th>Документ</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="title : ${scientist.scientistTitles}">
+                <td th:text="${title.titleType.titleName}"></td>
+                <td th:text="${title.startDate}"></td>
+                <td th:text="${title.documentNo}"></td>
+
+                <td>
+                    <a class="btn btn-secondary"
+                       sec:authorize="hasRole('ADMIN')"
+                       th:href="@{/scientists/{scientistId}/titles/{titleId}/edit(
+       scientistId=${scientist.scientistId},
+       titleId=${title.scientistTitleId})}">
+                        Редагувати
+                    </a>
+
+                    <form sec:authorize="hasRole('ADMIN')"
+                          th:action="@{/scientists/{scientistId}/titles/{titleId}/delete(
+          scientistId=${scientist.scientistId},
+          titleId=${title.scientistTitleId})}"
+                          method="post"
+                          style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="button-row details-actions">
+        <a class="btn btn-primary"
+           th:href="@{/scientists/{id}/edit(id=${scientist.scientistId})}">
+            Редагувати
+        </a>
+
+        <a class="btn btn-secondary"
+           th:href="@{/scientists}">
+            Назад до списку
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

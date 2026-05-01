@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати науковий напрям</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Додати науковий напрям</h1>
+
+<form th:action="@{/scientific-fields/create}" th:object="${scientificField}" method="post">
+    <div class="form-group">
+        <label for="fieldName">Назва напряму:</label>
+        <input type="text" id="fieldName" th:field="*{fieldName}">
+        <div th:if="${#fields.hasErrors('fieldName')}" th:errors="*{fieldName}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <button type="submit">Зберегти</button>
+        <a th:href="@{/scientific-fields}">Назад до списку</a>
+    </div>
+</form>
+</div>
+</body>
+</html>

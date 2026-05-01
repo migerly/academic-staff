@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі типу звання</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Деталі типу звання</h1>
+
+<p><strong>ID:</strong> <span th:text="${titleType.titleTypeId}"></span></p>
+<p><strong>Назва:</strong> <span th:text="${titleType.titleName}"></span></p>
+
+<p>
+    <a th:href="@{/title-types/{id}/edit(id=${titleType.titleTypeId})}">Редагувати</a> |
+    <a th:href="@{/title-types}">Назад до списку</a>
+</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагувати тип звання</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Редагувати тип звання</h1>
+
+<form th:action="@{/title-types/{id}/edit(id=${titleType.titleTypeId})}" th:object="${titleType}" method="post">
+    <div class="form-group">
+        <label for="titleName">Назва звання:</label>
+        <input type="text" id="titleName" th:field="*{titleName}">
+        <div th:if="${#fields.hasErrors('titleName')}" th:errors="*{titleName}"></div>
+    </div>
+
+    <input type="hidden" th:field="*{titleTypeId}">
+
+    <br>
+
+    <button type="submit">Зберегти</button>
+    <a th:href="@{/title-types}">Назад</a>
+</form>
+</div>
+</body>
+</html>

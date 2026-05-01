@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі наукового напряму</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Деталі наукового напряму</h1>
+
+<p><strong>ID:</strong> <span th:text="${scientificField.fieldId}"></span></p>
+<p><strong>Назва:</strong> <span th:text="${scientificField.fieldName}"></span></p>
+
+<p>
+    <a th:href="@{/scientific-fields/{id}/edit(id=${scientificField.fieldId})}">Редагувати</a>
+    |
+    <a th:href="@{/scientific-fields}">Назад до списку</a>
+</p>
+</div>
+</body>
+</html>

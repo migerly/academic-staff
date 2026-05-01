@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати тип ступеня</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Додати тип ступеня</h1>
+
+<form th:action="@{/degree-types/create}" th:object="${degreeType}" method="post">
+    <div class="form-group">
+        <label for="degreeName">Назва ступеня:</label>
+        <input type="text" id="degreeName" th:field="*{degreeName}">
+    </div>
+
+    <br>
+
+    <div>
+        <label for="level">Рівень:</label>
+        <input type="number" id="level" th:field="*{level}">
+    </div>
+
+    <br>
+
+    <button type="submit">Зберегти</button>
+    <a th:href="@{/degree-types}">Назад</a>
+</form>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">>
+<head>
+    <meta charset="UTF-8">
+    <title>Факультети</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Факультети</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Головна</a>
+    <a th:href="@{/scientists}">Науковці</a>
+    <a th:href="@{/faculties}">Факультети</a>
+    <a th:href="@{/departments}">Кафедри</a>
+</div>
+
+<div th:if="${deleteError}" th:text="${deleteError}" style="color:red;"></div>
+
+<p>
+    <a class="btn btn-primary add-btn"
+       th:href="@{/faculties/create}">
+        Додати новий факультет
+    </a>
+</p>
+
+<table border="1" cellpadding="8">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Назва факультету</th>
+        <th>Дії</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="faculty : ${faculties}">
+        <td th:text="${faculty.facultyId}"></td>
+        <td th:text="${faculty.facultyName}"></td>
+        <td>
+            <a th:href="@{/faculties/{id}(id=${faculty.facultyId})}">Details</a> |
+            <a th:href="@{/faculties/{id}/edit(id=${faculty.facultyId})}">Edit</a> |
+            <form th:action="@{/faculties/{id}/delete(id=${faculty.facultyId})}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>
+</body>
+</html>

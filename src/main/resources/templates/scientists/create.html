@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати науковця</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Додати науковця</h1>
+
+<form th:action="@{/scientists/create}" th:object="${scientist}" method="post">
+    <div class="form-group">
+        <label for="lastName">Прізвище:</label>
+        <input type="text" id="lastName" th:field="*{lastName}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('lastName')}"
+             th:errors="*{lastName}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="firstName">Ім’я:</label>
+        <input type="text" id="firstName" th:field="*{firstName}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('firstName')}"
+             th:errors="*{firstName}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="middleName">По батькові:</label>
+        <input type="text" id="middleName" th:field="*{middleName}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('middleName')}"
+             th:errors="*{middleName}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="birthDate">Дата народження:</label>
+        <input type="date" id="birthDate" th:field="*{birthDate}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('birthDate')}"
+             th:errors="*{birthDate}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="email">Email:</label>
+        <input type="email" id="email" th:field="*{email}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('email')}"
+             th:errors="*{email}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="phone">Телефон:</label>
+        <input type="text" id="phone" th:field="*{phone}">
+        <div class="error-text"
+             th:if="${#fields.hasErrors('phone')}"
+             th:errors="*{phone}"></div>
+    </div>
+
+    <br>
+
+    <div>
+        <label for="department">Кафедра:</label>
+        <select id="department" th:field="*{department}">
+            <option value="">-- Оберіть кафедру --</option>
+            <option th:each="department : ${departments}"
+                    th:value="${department.departmentId}"
+                    th:text="${department.departmentName}">
+            </option>
+        </select>
+        <div th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></div>
+    </div>
+
+    <br>
+
+    <button type="submit">Зберегти</button>
+    <a th:href="@{/scientists}">Назад</a>
+</form>
+</div>
+</body>
+</html>

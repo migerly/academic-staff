@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати кафедру</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+<h1>Додати кафедру</h1>
+
+<form th:action="@{/departments/create}" th:object="${department}" method="post">
+    <div class="form-group">
+        <label for="departmentName">Назва кафедри:</label>
+        <input type="text" id="departmentName" th:field="*{departmentName}">
+    </div>
+
+    <br>
+
+    <div class="form-group">
+        <label for="faculty">Факультет:</label>
+        <select id="faculty" th:field="*{faculty}">
+            <option value="">-- Оберіть факультет --</option>
+            <option th:each="faculty : ${faculties}"
+                    th:value="${faculty.facultyId}"
+                    th:text="${faculty.facultyName}">
+            </option>
+        </select>
+    </div>
+
+    <br>
+
+    <button type="submit">Зберегти</button>
+    <a th:href="@{/departments}">Назад</a>
+</form>
+</div>
+</body>
+</html>

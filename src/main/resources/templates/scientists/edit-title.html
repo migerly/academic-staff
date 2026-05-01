@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагувати звання</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+
+    <h1>Редагувати наукове звання</h1>
+
+    <form th:action="@{/scientists/{scientistId}/titles/{titleId}/edit(
+            scientistId=${scientistId},
+            titleId=${scientistTitle.scientistTitleId})}"
+          th:object="${scientistTitle}"
+          method="post">
+
+        <input type="hidden" th:field="*{scientistTitleId}">
+
+        <div class="form-group">
+            <label>Тип звання:</label>
+            <select th:field="*{titleType}">
+                <option th:each="titleType : ${titleTypes}"
+                        th:value="${titleType.titleTypeId}"
+                        th:text="${titleType.titleName}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Дата присвоєння:</label>
+            <input type="date" th:field="*{startDate}">
+        </div>
+
+        <div class="form-group">
+            <label>Номер документа:</label>
+            <input type="text" th:field="*{documentNo}">
+        </div>
+
+        <div class="button-row">
+            <button type="submit" class="btn btn-primary">Зберегти</button>
+            <a class="btn btn-secondary" th:href="@{/scientists/{id}(id=${scientistId})}">Назад</a>
+        </div>
+
+    </form>
+
+</div>
+</body>
+</html>
